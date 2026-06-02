@@ -9,7 +9,6 @@ from urllib.parse import urljoin
 import sys
 import traceback
 
-
 # Get the current date and time
 current_datetime = datetime.datetime.now()
 formatted_datetime = current_datetime.strftime("%Y-%m-%d_%H-%M-%S")
@@ -58,8 +57,17 @@ forums = [
 ]
 
 
-user = "REDACTED_USER"
-pw = "REDACTED_PASS"
+try:
+    from secrets_local import LOVE_SHY_USERNAME as user, LOVE_SHY_PASSWORD as pw
+except ImportError as exc:
+    raise RuntimeError(
+        "Create secrets_local.py with LOVE_SHY_USERNAME and LOVE_SHY_PASSWORD."
+    ) from exc
+
+if not user or not pw or user == "REPLACE_ME" or pw == "REPLACE_ME":
+    raise RuntimeError(
+        "Set LOVE_SHY_USERNAME and LOVE_SHY_PASSWORD in secrets_local.py."
+    )
 
 # Set up the session
 s = requests.Session()
